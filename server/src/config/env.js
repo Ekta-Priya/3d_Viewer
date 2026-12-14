@@ -11,7 +11,7 @@ export const env = {
   mongoUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/product_viewer',
   clientOrigins: (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
     .split(',')
-    .map((o) => o.trim())
+    .map((o) => o.trim().replace(/\/+$/, '')) // a trailing slash would never match the browser's Origin header
     .filter(Boolean),
   publicBaseUrl: (process.env.PUBLIC_BASE_URL || '').replace(/\/$/, ''),
   maxUploadMb: toInt(process.env.MAX_UPLOAD_MB, 50),
